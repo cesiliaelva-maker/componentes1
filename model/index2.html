@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevSuite — Catálogo de módulos y aplicaciones</title>
+
+    <!-- Bootstrap CSS v5.3.8 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+    />
+
+    <style>
+        :root {
+            --bg-page: #f4f6fb;
+            --nav-bg: #111827;
+            --nav-surface: #1f2937;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: #1e293b;
+        }
+
+        .navbar-devsuite {
+            background: linear-gradient(90deg, var(--nav-bg) 0%, var(--nav-surface) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-devsuite .nav-link {
+            font-size: 0.92rem;
+            padding: 0.45rem 0.65rem;
+            border-radius: 0.45rem;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .navbar-devsuite .nav-link:hover,
+        .navbar-devsuite .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .navbar-devsuite .dropdown-menu {
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+            border-radius: 0.65rem;
+            padding: 0.35rem;
+        }
+
+        .navbar-devsuite .dropdown-item {
+            border-radius: 0.4rem;
+            font-size: 0.9rem;
+            padding: 0.45rem 0.75rem;
+        }
+
+        .hero-devsuite {
+            background: linear-gradient(120deg, #111827 0%, #1e3a8a 58%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 1rem;
+        }
+
+        .modulo-card {
+            border: 0;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .modulo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+        }
+
+        .modulo-header {
+            height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .bg-plantillas {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+
+        .bg-apps {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+        }
+
+        .bg-componentes {
+            background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+        }
+
+        .bg-ia {
+            background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+        }
+
+        .bg-hoteleria {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+        }
+
+        .bg-deporte {
+            background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+        }
+
+        .modulo-icon {
+            width: 68px;
+            height: 68px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-dark navbar-devsuite py-2.5 shadow-sm sticky-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold me-3" href="index2.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M16 4.5a4.5 4.5 0 0 1-1.703 3.526L13 5l2.959-1.11q.04.3.041.61"/>
+                        <path d="M11.5 9c.653 0 1.273-.139 1.833-.39L12 5.5 11 3l3.826-1.53A4.5 4.5 0 0 0 7.29 6.092l-6.116 5.096a2.583 2.583 0 1 0 3.638 3.638L9.908 8.71A4.5 4.5 0 0 0 11.5 9m-1.292-4.361-.596.893.809-.27a.25.25 0 0 1 .287.377l-.596.893.809-.27.158.475-1.5.5a.25.25 0 0 1-.287-.376l.596-.893-.809.27a.25.25 0 0 1-.287-.377l.596-.893-.809.27-.158-.475 1.5-.5a.25.25 0 0 1 .287.376M3 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                    </svg>
+                    <span>DevSuite</span>
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuDevSuite"
+                    aria-controls="menuDevSuite"
+                    aria-expanded="false"
+                    aria-label="Alternar navegación"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuDevSuite">
+                    <ul class="navbar-nav me-auto gap-xl-1 mb-2 mb-xl-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index2.html">Inicio</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navPlantillas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Plantillas web
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navPlantillas">
+                                <li><a class="dropdown-item" href="plantillas/login/index.php">Login</a></li>
+                                <li><a class="dropdown-item" href="plantillas/paginasweb/index.php">Páginas web</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navApps" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Aplicaciones
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navApps">
+                                <li><a class="dropdown-item" href="../model/aplicaciones/web/index.php">Web</a></li>
+                                <li><a class="dropdown-item" href="aplicaciones/angular/index.php">Angular</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navComponentes" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Componentes web
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navComponentes">
+                                <li><a class="dropdown-item" href="componentes/tabla/index2.php">Tablas dinámicas</a></li>
+                                <li><a class="dropdown-item" href="componentes/formularios/index.php">Formularios</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navIA" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Inteligencia artificial
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navIA">
+                                <li><a class="dropdown-item" href="#">Agente 1</a></li>
+                                <li><a class="dropdown-item" href="#">Agente 2</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navRA" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                RA
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navRA">
+                                <li><a class="dropdown-item" href="#">Cubo 1</a></li>
+                                <li><a class="dropdown-item" href="#">Escena 2</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navRV" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                RV
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navRV">
+                                <li><a class="dropdown-item" href="#">Recorrido 1</a></li>
+                                <li><a class="dropdown-item" href="#">Escena 2</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <input
+                            type="search"
+                            id="filtroModulos"
+                            class="form-control form-control-sm bg-dark text-light border-secondary"
+                            placeholder="Filtrar módulo..."
+                            aria-label="Filtrar módulo"
+                            style="width: 170px;"
+                        />
+                        <a href="../controller/index3.php" class="btn btn-primary btn-sm fw-semibold px-3 text-nowrap">
+                            Ir al panel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 py-md-5">
+        <section class="hero-devsuite p-4 p-md-5 mb-5 shadow-sm">
+            <h1 class="h2 fw-bold mb-2">Catálogo de módulos y aplicaciones</h1>
+            <p class="mb-0 text-white-50">
+                Explora plantillas, componentes, aplicaciones web y áreas temáticas desde un mismo punto de partida.
+            </p>
+        </section>
+
+        <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="gridModulos">
+            <!-- Plantillas web -->
+            <div class="col modulo-item" data-nombre="plantillas web layouts ui login paginas">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-plantillas">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <path d="M3 8h18"/>
+                            <rect x="6" y="11" width="5" height="6" rx="1"/>
+                            <rect x="13" y="11" width="5" height="2.5" rx="0.5"/>
+                            <rect x="13" y="14.5" width="5" height="2.5" rx="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="plantillas/paginasweb/index.php" class="text-decoration-none text-dark stretched-link">Plantillas web</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Accesos, cabeceras y estructuras base listas para reutilizar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aplicaciones web -->
+            <div class="col modulo-item" data-nombre="aplicaciones web panel tienda clientes productos facturacion angular">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-apps">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="15" rx="2"/>
+                            <path d="M3 8h18"/>
+                            <rect x="6" y="11" width="5" height="5" rx="1"/>
+                            <path d="M14 11h4M14 14h4M14 17h3"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="../controller/index3.php" class="text-decoration-none text-dark stretched-link">Aplicaciones web</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Panel de tienda, gestión de clientes, catálogo y facturación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Componentes web -->
+            <div class="col modulo-item" data-nombre="componentes web tablas dinamicas formularios bloques">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-componentes">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3l4.5 2.6v5.2L12 13.4l-4.5-2.6V5.6z"/>
+                            <path d="M7.5 13.4L12 16l4.5-2.6v5.2L12 21.2l-4.5-2.6z"/>
+                            <path d="M3 8.2l4.5 2.6v5.2L3 13.4z"/>
+                            <path d="M16.5 10.8L21 8.2v5.2l-4.5 2.6z"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="componentes/tabla/index2.php" class="text-decoration-none text-dark stretched-link">Componentes web</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Tablas interactivas, formularios y módulos reutilizables.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inteligencia artificial -->
+            <div class="col modulo-item" data-nombre="inteligencia artificial ia agentes automatizacion">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-ia">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9.5 6.5a2.5 2.5 0 0 0-5 0c0 .9.47 1.69 1.18 2.13A2.5 2.5 0 0 0 7 13.5h2.5z"/>
+                            <path d="M14.5 6.5a2.5 2.5 0 0 1 5 0c0 .9-.47 1.69-1.18 2.13A2.5 2.5 0 0 1 17 13.5h-2.5z"/>
+                            <path d="M12 4v15M9.5 13.5v5.5M14.5 13.5v5.5"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="#" class="text-decoration-none text-dark stretched-link">Inteligencia artificial</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Asistentes, automatizaciones y flujos inteligentes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotelería -->
+            <div class="col modulo-item" data-nombre="hoteleria reservas habitaciones alojamiento">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-hoteleria">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>
+                            <path d="M4 21h16"/>
+                            <path d="M9 7h2v2H9zm4 0h2v2h-2zm-4 4h2v2H9zm4 0h2v2h-2zm-3 10v-4h4v4"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="#" class="text-decoration-none text-dark stretched-link">Hotelería</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Reservas, habitaciones y servicios de alojamiento.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deporte -->
+            <div class="col modulo-item" data-nombre="deporte seguimiento actividades entrenamiento">
+                <div class="card modulo-card h-100">
+                    <div class="modulo-header bg-deporte">
+                        <svg class="modulo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="15" cy="5" r="2"/>
+                            <path d="M7 20l3-5 3 2 2-5 4 2"/>
+                            <path d="M11 11l3-2 2 3"/>
+                            <circle cx="6.5" cy="7.5" r="3"/>
+                            <path d="M6.5 6v1.5l1 .7"/>
+                        </svg>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="#" class="text-decoration-none text-dark stretched-link">Deporte</a>
+                        </h2>
+                        <p class="text-muted small mb-0">Seguimiento, actividades y plataformas deportivas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"
+    ></script>
+    <script>
+        (function () {
+            const inputFiltro = document.getElementById('filtroModulos');
+            const tarjetas = document.querySelectorAll('#gridModulos .modulo-item');
+            if (!inputFiltro) return;
+
+            inputFiltro.addEventListener('input', function () {
+                const termino = this.value.trim().toLowerCase();
+                tarjetas.forEach(function (card) {
+                    const texto = (card.getAttribute('data-nombre') || '') + ' ' + card.textContent.toLowerCase();
+                    card.classList.toggle('d-none', termino !== '' && !texto.includes(termino));
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

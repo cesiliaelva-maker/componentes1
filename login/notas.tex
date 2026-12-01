@@ -1,0 +1,210 @@
+registro.php
+    ↓
+registrar.php
+    ↓
+MySQL
+    ↓
+login.php
+    ↓
+iniciar_sesion.php
+    ↓
+panel.php
+
+
+1. Crear la tabla en MySQL
+***************************************************************************************************
+CREATE DATABASE usuarios;
+
+USE usuarios;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+
+2. Conexión a la base de datos
+******************************************************************************************************
+conexion.php
+
+<?php
+
+$conexion = new mysqli("localhost", "root", "", "usuarios");
+
+if ($conexion->connect_error) {
+    die("Error de conexión: " . $conexion->connect_error);
+}
+
+$conexion->set_charset("utf8mb4");
+
+
+
+3. Página de registro
+**********************************************************************************************************
+registro.php
+
+<h2>Registrarse</h2>
+
+<form action="registrar.php" method="POST">
+
+    <input type="text" name="nombre" placeholder="Nombre" required>
+
+    <input type="email" name="email" placeholder="Email" required>
+
+    <input type="password" name="password" placeholder="Contraseña" required>
+
+    <button type="submit">Registrarse</button>
+
+</form>
+
+<a href="login.php">Ya tengo una cuenta</a>
+
+
+4. Guardar el usuario
+****************************************************************************************************************
+registrar.php
+
+<?php
+require "conexion.php";
+
+$nombre = $_POST['nombre'];
+$email = $_POST['email'];
+$password = $_POST['password'];
+
+$password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO usuarios (nombre, email, password)
+        VALUES (?, ?, ?)";
+
+$stmt = $conexion->prepare($sql);
+$stmt->bind_param("sss", $nombre, $email, $password_hash);
+
+if ($stmt->execute()) {
+    header("Location: login.php");
+    exit;
+} else {
+    echo "Error al registrar el usuario";
+}
+
+?>
+
+5.-Crear el login
+******************************************************************************************************************************
+login.php
+
+<h2>Iniciar sesión</h2>
+
+<form action="login_procesar.php" method="POST">
+
+    <input type="email" name="email" placeholder="Email" required>
+
+    <input type="password" name="password" placeholder="Contraseña" required>
+
+    <button type="submit">Entrar</button>
+
+</form>
+
+<a href="registro.php">Crear una cuenta</a>
+
+
+6.-Comprobar el login
+********************************************************************************************************************************
+login_procesar.php
+
+<?php
+
+session_start();
+
+require "conexion.php";
+
+$email = $_POST['email'];
+$password = $_POST['password'];
+
+$sql = "SELECT id, nombre, email, password
+        FROM usuarios
+        WHERE email = ?";
+
+$stmt = $conexion->prepare($sql);
+$stmt->bind_param("s", $email);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows === 1) {
+
+    $usuario = $resultado->fetch_assoc();
+
+    if (password_verify($password, $usuario['password'])) {
+
+        $_SESSION['usuario_id'] = $usuario['id'];
+        $_SESSION['nombre'] = $usuario['nombre'];
+
+        header("Location: panel.php");
+        exit;
+
+    } else {
+        echo "Contraseña incorrecta";
+    }
+
+} else {
+    echo "El usuario no existe";
+}
+
+
+7. Página privada
+***************************************************************************************************************************
+panel.php
+
+<?php
+
+session_start();
+
+if (!isset($_SESSION['usuario_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
+echo "Bienvenido, " . htmlspecialchars($_SESSION['nombre']);
+?>
+
+<h1>Panel de usuario</h1>
+
+<a href="logout.php">Cerrar sesión</a>
+
+?>
+
+8. Cerrar sesión
+*********************************************************************************************************************************
+
+logout.php
+
+<?php
+
+session_start();
+
+session_destroy();
+
+header("Location: login.php");
+exit;
+
+
+
+
+
+1. **Crear la base de datos:** Guardamos la información de los usuarios en MySQL.
+
+2. **Conectar PHP con MySQL:** PHP necesita conectarse a la base de datos para guardar y consultar información.
+
+3. **Crear el registro:** El usuario introduce su nombre, email y contraseña.
+
+4. **Guardar el usuario:** PHP recibe los datos y guarda la contraseña de forma segura en MySQL.
+
+5. **Crear el login:** El usuario introduce su email y contraseña para entrar.
+
+6. **Comprobar los datos:** PHP busca al usuario en MySQL y comprueba que la contraseña sea correcta.
+
+7. **Crear la sesión:** Si los datos son correctos, PHP crea una sesión y permite acceder a la página privada.
+
+8. **Cerrar sesión:** El usuario puede cerrar sesión y PHP elimina la sesión para impedir el acceso a la página privada.

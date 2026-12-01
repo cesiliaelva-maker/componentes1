@@ -1,0 +1,182 @@
+.fondo{
+
+    background-color: #6e0f24;
+}
+
+
+.texto{
+
+font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.fondo-img{
+
+    background-image: url("../img/chef.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 400px;
+}
+
+.fondopropuesta{
+    background-image: url("../img/explaining-work.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 400px;
+    
+}
+
+.contenedor {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+}
+
+.div-inferior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 500px;
+    z-index: 1;
+}
+
+.div-superior {
+   position: absolute;
+    top: 120px;
+    right: 120px;
+    z-index: 2;
+
+    width: 400px;
+    height: 700px;
+}
+
+
+.div-superior3 {
+   position: absolute;
+    top: 90px;
+    margin-left:200px;
+    z-index: 2;
+    background-color: #192960;
+    width: 400px;
+    height: 400px;
+}
+
+@media screen and (min-width: 320px) and (max-width: 500px) {
+
+    .div-superior {
+    position: absolute !important;    
+    top: 180px !important;
+     z-index: 2 !important;
+    margin-right: -130px !important;
+    width: 400px !important;
+    height: 700px !important;
+    }
+
+    .div-superior3 {
+   position: absolute;
+    top: 150px !important;
+    margin-left:0px !important;
+    z-index: 2;
+    background-color: #192960;
+    width: 400px;
+    height: 300px;
+}
+}
+
+
+
+.mi-navbar.scrolled {
+    background-color: #192960 !important;
+    color: rgb(231, 11, 11) !important;
+    top: 0;
+}
+
+
+.contain {
+    position: relative;
+}
+
+.fondo {
+    position: relative;
+    z-index: 1;
+}
+
+.contain section:last-of-type {
+    position: relative;
+    z-index: 2;
+    margin-top: -100px;
+}
+
+.imagenn{
+margin-top: -250px;
+width: 26%;
+
+margin-right: 200px;
+
+}
+
+@media screen and (min-width: 320px) and (max-width: 1199px) {
+
+    .imagenn{
+margin-top: 200px !important;
+width: 60% !important;
+margin-left: 100px !important;
+
+}
+
+.div-superior4 {
+    position: relative !important;
+    margin-top: -100px !important;
+    left: 10px;
+    z-index: 2;
+    padding: 20px;
+}
+
+
+}
+
+
+.fondocard{
+
+    background-color: #333333;
+}
+
+
+.fondoiframe{
+    background-color:#192960;
+}
+
+.fondoinput{
+    background-color: transparent !important;
+}
+
+input::placeholder {
+  color: rgb(245, 245, 245) !important;
+}
+
+textarea::placeholder {
+  color: rgb(245, 245, 245) !important;
+}
+
+
+.contai {
+    position: relative;
+}
+
+.div-inferior4 {
+    position: relative;
+    z-index: 1;
+    padding: 50px;
+}
+
+.div-superior4 {
+    position: absolute;
+    top: 530px;
+    left: 10px;
+    z-index: 2;
+    padding: 20px;
+}
+
+

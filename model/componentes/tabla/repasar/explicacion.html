@@ -1,0 +1,1577 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explicación JavaScript - Jugadores de Baloncesto</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: #f4f6f8;
+            color: #222;
+            margin: 0;
+        }
+
+        header {
+            background-image: url('img/p.png'  );background-repeat: no-repeat;background-size: 300px auto ;background-position: center;height: 200px;
+            background-color: #2b2a2a;
+            color: white;
+            padding: 20px;
+             position: sticky;
+              top: 0;
+            z-index: 1000;
+            height: 150px;
+         
+
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #198754;
+        }
+
+        code {
+            
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .ejemplo {
+            background: #e7f1ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .importante {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #212529;
+            color: white;
+        }
+
+        .flujo {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+   <img src="img/5.png" alt="" width="10%" style="float: left;margin-top: 40px;">
+   <div style="text-align: center;color: black;margin-right: 150px;">
+    
+    <p>🏀<br> Explicación del código <br> JavaScript</p>
+   </div>
+
+
+</header>
+
+
+<main>
+
+
+<!-- ================================================= -->
+<!-- 1. INTRODUCCIÓN -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>1. ¿Qué hace este programa?</h2>
+
+    <p>
+        Este programa está hecho con JavaScript y sirve para
+        gestionar una lista de jugadores de baloncesto.
+    </p>
+
+    <p>Permite:</p>
+
+    <ul>
+
+        <li>Mostrar jugadores.</li>
+
+        <li>Modificar sus estadísticas.</li>
+
+        <li>Calcular el porcentaje de tiros.</li>
+
+        <li>Calcular una valoración.</li>
+
+        <li>Añadir jugadores.</li>
+
+        <li>Eliminar jugadores.</li>
+
+        <li>Calcular medias de estadísticas.</li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 2. ARRAY -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>2. La lista de jugadores</h2>
+
+    <p>
+        Lo primero que aparece en el programa es un array llamado
+        <code>jugadores</code>.
+    </p>
+
+<pre style="color: white;"><code>
+let jugadores = [
+
+    {
+        nombre: "Carlos",
+        puntos: 18,
+        rebotes: 7,
+        asistencias: 5,
+        tirosAnotados: 7,
+        tirosIntentados: 14
+    },
+
+    {
+        nombre: "Mario",
+        puntos: 12,
+        rebotes: 10,
+        asistencias: 3,
+        tirosAnotados: 5,
+        tirosIntentados: 12
+    }
+
+];
+</code></pre>
+
+    <p>
+        Un array es una lista que permite guardar varios elementos.
+    </p>
+
+    <p>
+        En este caso, cada elemento del array es un objeto que
+        representa a un jugador.
+    </p>
+
+    <h3>¿Qué es un objeto?</h3>
+
+<pre><code>
+{
+    nombre: "Carlos",
+    puntos: 18,
+    rebotes: 7
+}
+</code></pre>
+
+    <p>
+        El objeto contiene diferentes propiedades:
+    </p>
+
+    <ul>
+
+        <li><strong>nombre</strong></li>
+
+        <li><strong>puntos</strong></li>
+
+        <li><strong>rebotes</strong></li>
+
+        <li><strong>asistencias</strong></li>
+
+        <li><strong>tirosAnotados</strong></li>
+
+        <li><strong>tirosIntentados</strong></li>
+
+    </ul>
+
+    <div class="ejemplo">
+
+        <strong>Ejemplo:</strong>
+
+        <pre><code>
+jugadores[0].nombre
+        </code></pre>
+
+        Devuelve:
+
+        <strong>Carlos</strong>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 3. MOSTRAR JUGADORES -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>3. La función mostrarJugadores()</h2>
+
+    <p>
+        Esta es una de las funciones más importantes del programa.
+    </p>
+
+<pre><code>
+function mostrarJugadores() {
+
+    // código...
+
+}
+</code></pre>
+
+    <p>
+        Su función es crear las filas de la tabla HTML utilizando
+        los datos almacenados en el array <code>jugadores</code>.
+    </p>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 4. GET ELEMENT -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>4. Buscar la tabla</h2>
+
+<pre><code>
+const tabla =
+    document.getElementById("tablaJugadores");
+</code></pre>
+
+    <p>
+        JavaScript busca en el HTML un elemento que tenga:
+    </p>
+
+<pre><code>
+id="tablaJugadores"
+</code></pre>
+
+    <p>
+        Por ejemplo:
+    </p>
+
+<pre><code>
+&lt;tbody id="tablaJugadores"&gt;
+
+&lt;/tbody&gt;
+</code></pre>
+
+    <p>
+        La variable <code>tabla</code> representa ese elemento.
+    </p>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 5. INNERHTML -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>5. Vaciar la tabla</h2>
+
+<pre><code>
+tabla.innerHTML = "";
+</code></pre>
+
+    <p>
+        Esto elimina todo el contenido que había dentro de la tabla.
+    </p>
+
+    <p>
+        Se hace porque cada vez que cambian los datos,
+        el programa vuelve a construir la tabla desde cero.
+    </p>
+
+    <div class="flujo">
+
+        Cambiar datos
+
+        ↓
+
+        Vaciar tabla
+
+        ↓
+
+        Crear tabla de nuevo
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 6. FOREACH -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>6. Recorrer los jugadores con forEach()</h2>
+
+<pre><code>
+jugadores.forEach((jugador, indice) => {
+
+    // código
+
+});
+</code></pre>
+
+    <p>
+        <code>forEach()</code> sirve para recorrer todos los elementos
+        de un array.
+    </p>
+
+    <p>
+        Si tenemos:
+    </p>
+
+<pre><code>
+Carlos
+Mario
+Pablo
+</code></pre>
+
+    <p>
+        JavaScript los recorre uno por uno.
+    </p>
+
+    <table>
+
+        <tr>
+            <th>jugador</th>
+            <th>indice</th>
+        </tr>
+
+        <tr>
+            <td>Carlos</td>
+            <td>0</td>
+        </tr>
+
+        <tr>
+            <td>Mario</td>
+            <td>1</td>
+        </tr>
+
+        <tr>
+            <td>Pablo</td>
+            <td>2</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 7. PORCENTAJE -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>7. Calcular el porcentaje de tiros</h2>
+
+<pre><code>
+let porcentaje = 0;
+
+if (jugador.tirosIntentados > 0) {
+
+    porcentaje =
+        (jugador.tirosAnotados /
+        jugador.tirosIntentados) * 100;
+
+}
+</code></pre>
+
+    <p>
+        Primero se crea una variable llamada
+        <code>porcentaje</code> y se establece en 0.
+    </p>
+
+    <p>
+        Después se comprueba que el jugador haya intentado
+        al menos un tiro.
+    </p>
+
+    <div class="ejemplo">
+
+        <strong>Ejemplo con Carlos:</strong>
+
+        <br><br>
+
+        Tiros anotados: 7
+
+        <br>
+
+        Tiros intentados: 14
+
+        <br><br>
+
+        7 / 14 × 100 = <strong>50%</strong>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 8. VALORACIÓN -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>8. Calcular la valoración</h2>
+
+<pre><code>
+let valoracion =
+    jugador.puntos +
+    jugador.rebotes +
+    jugador.asistencias;
+</code></pre>
+
+    <p>
+        En este programa la valoración se calcula sumando:
+    </p>
+
+<pre><code>
+puntos + rebotes + asistencias
+</code></pre>
+
+    <div class="ejemplo">
+
+        Carlos:
+
+        <br><br>
+
+        18 puntos
+
+        +
+
+        7 rebotes
+
+        +
+
+        5 asistencias
+
+        <br><br>
+
+        = <strong>30</strong>
+
+    </div>
+
+    <div class="importante">
+
+        <strong>Importante:</strong>
+
+        Esta fórmula es la que se ha elegido para este programa.
+        No representa necesariamente una fórmula oficial de
+        valoración de baloncesto.
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 9. CREATE ELEMENT -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>9. Crear una fila de la tabla</h2>
+
+<pre><code>
+const fila =
+    document.createElement("tr");
+</code></pre>
+
+    <p>
+        Esto crea mediante JavaScript un elemento HTML
+        <code>&lt;tr&gt;</code>.
+    </p>
+
+    <p>
+        Una etiqueta <code>&lt;tr&gt;</code> representa una fila
+        de una tabla.
+    </p>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 10. TEMPLATE LITERALS -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>10. ¿Qué significa ${jugador.nombre}?</h2>
+
+    <p>
+        El programa utiliza las llamadas
+        <strong>template literals</strong>.
+    </p>
+
+<pre><code>
+fila.innerHTML = `
+
+    &lt;td&gt;
+        ${jugador.nombre}
+    &lt;/td&gt;
+
+`;
+</code></pre>
+
+    <p>
+        Cuando utilizamos las comillas invertidas
+        <code>`</code>, podemos insertar variables utilizando:
+    </p>
+
+<pre><code>
+${variable}
+</code></pre>
+
+    <div class="ejemplo">
+
+<pre><code>
+let nombre = "Carlos";
+
+console.log(`Hola ${nombre}`);
+</code></pre>
+
+        Resultado:
+
+        <strong>Hola Carlos</strong>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 11. INPUT -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>11. Los campos input</h2>
+
+<pre><code>
+&lt;input
+    type="number"
+    min="0"
+    value="${jugador.puntos}"
+&gt;
+</code></pre>
+
+    <p>
+        Este código crea una caja donde podemos introducir números.
+    </p>
+
+    <ul>
+
+        <li>
+            <code>type="number"</code> →
+            permite introducir números.
+        </li>
+
+        <li>
+            <code>min="0"</code> →
+            establece 0 como mínimo.
+        </li>
+
+        <li>
+            <code>value</code> →
+            establece el valor inicial.
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 12. ONCHANGE -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>12. ¿Qué hace onchange?</h2>
+
+<pre><code>
+onchange="
+    cambiarEstadistica(
+        ${indice},
+        'puntos',
+        this.value
+    )
+"
+</code></pre>
+
+    <p>
+        <code>onchange</code> significa:
+    </p>
+
+    <div class="ejemplo">
+
+        Cuando el usuario cambia el valor del campo,
+        se ejecuta la función
+        <code>cambiarEstadistica()</code>.
+
+    </div>
+
+    <p>
+        Por ejemplo, si Carlos cambia sus puntos de 18 a 25:
+    </p>
+
+<pre><code>
+cambiarEstadistica(
+    0,
+    "puntos",
+    25
+);
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 13. THIS.VALUE -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>13. ¿Qué significa this.value?</h2>
+
+<pre><code>
+this.value
+</code></pre>
+
+    <p>
+        Significa:
+    </p>
+
+    <div class="ejemplo">
+
+        Obtener el valor que tiene actualmente este
+        <code>&lt;input&gt;</code>.
+
+    </div>
+
+    <p>
+        Por ejemplo:
+    </p>
+
+<pre><code>
+&lt;input value="25"&gt;
+</code></pre>
+
+    <p>
+        Entonces:
+    </p>
+
+<pre><code>
+this.value
+</code></pre>
+
+    <p>
+        tendrá el valor:
+    </p>
+
+<pre><code>
+"25"
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 14. TOFIXED -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>14. toFixed(1)</h2>
+
+<pre><code>
+porcentaje.toFixed(1)
+</code></pre>
+
+    <p>
+        Sirve para mostrar un número con un decimal.
+    </p>
+
+<pre><code>
+50
+</code></pre>
+
+    <p>
+        se mostraría como:
+    </p>
+
+<pre><code>
+50.0
+</code></pre>
+
+    <p>
+        Y:
+    </p>
+
+<pre><code>
+66.666666
+</code></pre>
+
+    <p>
+        se mostraría como:
+    </p>
+
+<pre><code>
+66.7
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 15. APPEND CHILD -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>15. Añadir la fila a la tabla</h2>
+
+<pre><code>
+tabla.appendChild(fila);
+</code></pre>
+
+    <p>
+        Esto mete la fila que acabamos de crear dentro
+        de la tabla.
+    </p>
+
+    <div class="flujo">
+
+        Crear &lt;tr&gt;
+
+        ↓
+
+        Añadir contenido
+
+        ↓
+
+        appendChild()
+
+        ↓
+
+        Fila aparece en la tabla
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 16. CAMBIAR ESTADISTICA -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>16. Cambiar una estadística</h2>
+
+<pre><code>
+function cambiarEstadistica(
+    indice,
+    estadistica,
+    valor
+) {
+
+    valor = Number(valor);
+
+    if (valor &lt; 0 || isNaN(valor)) {
+        valor = 0;
+    }
+
+    jugadores[indice][estadistica] = valor;
+
+    mostrarJugadores();
+}
+</code></pre>
+
+    <p>
+        Esta función recibe tres datos:
+    </p>
+
+    <table>
+
+        <tr>
+            <th>Dato</th>
+            <th>Significado</th>
+        </tr>
+
+        <tr>
+            <td>indice</td>
+            <td>Qué jugador queremos modificar</td>
+        </tr>
+
+        <tr>
+            <td>estadistica</td>
+            <td>Qué dato queremos modificar</td>
+        </tr>
+
+        <tr>
+            <td>valor</td>
+            <td>Cuál será el nuevo valor</td>
+        </tr>
+
+    </table>
+
+    <div class="ejemplo">
+
+<pre><code>
+cambiarEstadistica(
+    0,
+    "puntos",
+    25
+);
+</code></pre>
+
+        Esto significa:
+
+        <br><br>
+
+        Jugador número 0 → Carlos
+
+        <br>
+
+        Estadística → puntos
+
+        <br>
+
+        Nuevo valor → 25
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 17. NUMBER -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>17. Number()</h2>
+
+<pre><code>
+valor = Number(valor);
+</code></pre>
+
+    <p>
+        Convierte un texto en un número.
+    </p>
+
+<pre><code>
+"25"
+</code></pre>
+
+    <p>
+        se convierte en:
+    </p>
+
+<pre><code>
+25
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 18. PUSH -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>18. Añadir un jugador con push()</h2>
+
+<pre><code>
+jugadores.push({
+
+    nombre: nombre,
+
+    puntos: 0,
+
+    rebotes: 0,
+
+    asistencias: 0,
+
+    tirosAnotados: 0,
+
+    tirosIntentados: 0
+
+});
+</code></pre>
+
+    <p>
+        <code>push()</code> añade un nuevo elemento al final
+        del array.
+    </p>
+
+    <div class="ejemplo">
+
+        Antes:
+
+<pre><code>
+Carlos
+Mario
+Pablo
+</code></pre>
+
+        Después de añadir Juan:
+
+<pre><code>
+Carlos
+Mario
+Pablo
+Juan
+</code></pre>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 19. SPLICE -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>19. Eliminar un jugador con splice()</h2>
+
+<pre><code>
+jugadores.splice(indice, 1);
+</code></pre>
+
+    <p>
+        <code>splice()</code> sirve para eliminar elementos
+        de un array.
+    </p>
+
+    <p>
+        Por ejemplo:
+    </p>
+
+<pre><code>
+jugadores.splice(1, 1);
+</code></pre>
+
+    <p>
+        Elimina el jugador que está en la posición 1.
+    </p>
+
+<pre><code>
+0 → Carlos
+1 → Mario
+2 → Pablo
+</code></pre>
+
+    <p>
+        Después:
+    </p>
+
+<pre><code>
+0 → Carlos
+1 → Pablo
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 20. LENGTH -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>20. jugadores.length</h2>
+
+<pre><code>
+const total = jugadores.length;
+</code></pre>
+
+    <p>
+        <code>length</code> indica cuántos elementos hay
+        dentro del array.
+    </p>
+
+<pre><code>
+Carlos
+Mario
+Pablo
+</code></pre>
+
+    <p>
+        Entonces:
+    </p>
+
+<pre><code>
+jugadores.length
+</code></pre>
+
+    <p>
+        devuelve:
+    </p>
+
+<pre><code>
+3
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 21. REDUCE -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>21. reduce()</h2>
+
+    <p>
+        Esta es una de las partes que puede parecer más complicada.
+    </p>
+
+<pre><code>
+const puntos =
+    jugadores.reduce(
+
+        (total, jugador) =>
+            total + jugador.puntos,
+
+        0
+
+    );
+</code></pre>
+
+    <p>
+        <code>reduce()</code> sirve para acumular valores.
+    </p>
+
+    <p>
+        Si tenemos:
+    </p>
+
+<pre><code>
+Carlos → 18 puntos
+Mario  → 12 puntos
+Pablo  → 21 puntos
+</code></pre>
+
+    <p>
+        JavaScript hace:
+    </p>
+
+<pre><code>
+0 + 18 = 18
+
+18 + 12 = 30
+
+30 + 21 = 51
+</code></pre>
+
+    <p>
+        Por tanto:
+    </p>
+
+<pre><code>
+puntos = 51
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 22. MEDIAS -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>22. Calcular las medias</h2>
+
+    <p>
+        Una vez que tenemos la suma de los puntos,
+        dividimos entre el número de jugadores.
+    </p>
+
+<pre><code>
+(puntos / total).toFixed(1)
+</code></pre>
+
+    <p>
+        Con los datos iniciales:
+    </p>
+
+<pre><code>
+Carlos → 18
+Mario  → 12
+Pablo  → 21
+</code></pre>
+
+    <p>
+        La suma es:
+    </p>
+
+<pre><code>
+18 + 12 + 21 = 51
+</code></pre>
+
+    <p>
+        Hay 3 jugadores:
+    </p>
+
+<pre><code>
+51 / 3 = 17
+</code></pre>
+
+    <p>
+        Por tanto, la media es:
+    </p>
+
+<pre><code>
+17.0
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 23. TEXTCONTENT -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>23. textContent</h2>
+
+<pre><code>
+document
+    .getElementById("mediaPuntos")
+    .textContent = "17.0";
+</code></pre>
+
+    <p>
+        Busca un elemento HTML que tenga:
+    </p>
+
+<pre><code>
+id="mediaPuntos"
+</code></pre>
+
+    <p>
+        y cambia el texto que hay dentro.
+    </p>
+
+    <p>
+        Por ejemplo:
+    </p>
+
+<pre><code>
+&lt;span id="mediaPuntos"&gt;&lt;/span&gt;
+</code></pre>
+
+    <p>
+        se convertiría en:
+    </p>
+
+<pre><code>
+&lt;span id="mediaPuntos"&gt;17.0&lt;/span&gt;
+</code></pre>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 24. INICIAR -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>24. Iniciar el programa</h2>
+
+    <p>
+        Al final del código encontramos:
+    </p>
+
+<pre><code>
+mostrarJugadores();
+</code></pre>
+
+    <p>
+        Esto hace que la función se ejecute cuando se carga
+        el programa.
+    </p>
+
+    <p>
+        Por eso los jugadores aparecen automáticamente
+        al abrir la página.
+    </p>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 25. FLUJO COMPLETO -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>25. Funcionamiento completo</h2>
+
+    <div class="flujo">
+
+        <strong>ARRAY jugadores</strong>
+
+        <br>
+        ↓
+        <br><br>
+
+        <strong>mostrarJugadores()</strong>
+
+        <br>
+        ↓
+        <br><br>
+
+        Crear filas de la tabla
+
+        <br>
+        ↓
+        <br><br>
+
+        Calcular porcentaje de tiros
+
+        <br>
+        ↓
+        <br><br>
+
+        Calcular valoración
+
+        <br>
+        ↓
+        <br><br>
+
+        Mostrar tabla
+
+        <br>
+        ↓
+        <br><br>
+
+        El usuario modifica un dato
+
+        <br>
+        ↓
+        <br><br>
+
+        <strong>cambiarEstadistica()</strong>
+
+        <br>
+        ↓
+        <br><br>
+
+        Se modifica el array
+
+        <br>
+        ↓
+        <br><br>
+
+        <strong>mostrarJugadores()</strong>
+
+        <br>
+        ↓
+        <br><br>
+
+        Tabla actualizada
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 26. CONCEPTOS -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>26. Conceptos importantes que debes aprender</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Concepto</th>
+
+            <th>¿Para qué sirve?</th>
+
+        </tr>
+
+        <tr>
+
+            <td>Array</td>
+
+            <td>
+                Guardar varios jugadores.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Objeto</td>
+
+            <td>
+                Guardar los datos de un jugador.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>forEach()</td>
+
+            <td>
+                Recorrer los jugadores.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>push()</td>
+
+            <td>
+                Añadir un jugador.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>splice()</td>
+
+            <td>
+                Eliminar un jugador.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>reduce()</td>
+
+            <td>
+                Sumar o acumular estadísticas.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>getElementById()</td>
+
+            <td>
+                Buscar un elemento HTML.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>innerHTML</td>
+
+            <td>
+                Crear o modificar HTML.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>textContent</td>
+
+            <td>
+                Cambiar texto HTML.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>addEventListener()</td>
+
+            <td>
+                Detectar eventos como clics.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Number()</td>
+
+            <td>
+                Convertir texto a número.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>toFixed(1)</td>
+
+            <td>
+                Mostrar un decimal.
+            </td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- 27. RESUMEN FINAL -->
+<!-- ================================================= -->
+
+<section>
+
+    <h2>27. Resumen final</h2>
+
+    <p>
+        La idea principal del programa es muy sencilla:
+    </p>
+
+    <div class="ejemplo">
+
+        <strong>
+            Los datos están guardados en el array
+            <code>jugadores</code>.
+        </strong>
+
+        <br><br>
+
+        La función
+        <code>mostrarJugadores()</code>
+        utiliza esos datos para construir la tabla.
+
+        <br><br>
+
+        Si modificamos un jugador,
+        se actualiza el array y se vuelve a construir
+        la tabla.
+
+        <br><br>
+
+        Si añadimos un jugador,
+        usamos <code>push()</code>.
+
+        <br><br>
+
+        Si eliminamos un jugador,
+        usamos <code>splice()</code>.
+
+        <br><br>
+
+        Para calcular totales utilizamos
+        <code>reduce()</code>.
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    <p>
+        📚 Explicación del programa de estadísticas de baloncesto
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
+

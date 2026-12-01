@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicación del código PHP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        header {
+            background-image: url('img/p.png'  );background-repeat: no-repeat;background-size: 300px auto ;background-position: center;height: 200px;
+            background-color: #2b2a2a;
+            color: white;
+            padding: 20px;
+             position: sticky;
+              top: 0;
+            z-index: 1000;
+            height: 150px;
+         
+
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #444;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #f5f5f5;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .importante {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .ejemplo {
+            background: #eef6ff;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .seguridad {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .flujo {
+            text-align: center;
+            font-weight: bold;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+   <img src="img/5.png" alt="" width="10%" style="float: left;margin-top: 40px;">
+   <div style="text-align: center;color: black;margin-right: 150px;">
+    
+    <p><br> Explicación del código <br>Descargo de Archivo con php</p>
+   </div>
+
+
+</header>
+<main>
+
+    <!-- INTRODUCCIÓN -->
+    <section>
+        <h2>1. ¿Qué hace este código?</h2>
+
+        <p>
+            Este código PHP crea un pequeño sistema que permite descargar
+            determinados archivos HTML desde el servidor.
+        </p>
+
+        <p>
+            Lo importante es que el usuario no puede indicar cualquier archivo
+            que quiera descargar. El programa solamente permite descargar los
+            archivos que están definidos previamente.
+        </p>
+
+        <div class="ejemplo">
+            <strong>Por ejemplo:</strong>
+            <p>
+                Si el usuario solicita:
+            </p>
+
+            <pre><code>descargar.php?archivo=pagina1</code></pre>
+
+            PHP buscará qué archivo corresponde a la clave
+            <strong>pagina1</strong> y encontrará:
+
+            <pre><code>tabla1.html</code></pre>
+
+            Después enviará ese archivo al navegador para que se descargue.
+        </div>
+    </section>
+
+
+    <!-- CÓDIGO COMPLETO -->
+    <section>
+        <h2>2. Código completo</h2>
+
+        <pre><code>&lt;?php
+
+$archivosPermitidos = [
+    'pagina1' =&gt; 'tabla1.html',
+    'pagina2' =&gt; 'tabla2.html',
+    'pagina3' =&gt; 'tabla3.html',
+];
+
+$clave = $_GET['archivo'] ?? '';
+
+if (!isset($archivosPermitidos[$clave])) {
+    http_response_code(404);
+    exit('Archivo no permitido.');
+}
+
+$archivo = $archivosPermitidos[$clave];
+
+if (!is_file($archivo) || !is_readable($archivo)) {
+    http_response_code(404);
+    exit('El archivo no existe o no se puede leer.');
+}
+
+header('Content-Type: application/octet-stream');
+header('Content-Disposition: attachment; filename="' . basename($archivo) . '"');
+header('Content-Length: ' . filesize($archivo));
+
+readfile($archivo);
+exit;</code></pre>
+    </section>
+
+
+    <!-- ARRAY -->
+    <section>
+        <h2>3. El array de archivos permitidos</h2>
+
+        <pre><code>$archivosPermitidos = [
+    'pagina1' =&gt; 'tabla1.html',
+    'pagina2' =&gt; 'tabla2.html',
+    'pagina3' =&gt; 'tabla3.html',
+];</code></pre>
+
+        <p>
+            Aquí se crea un <strong>array asociativo</strong>.
+        </p>
+
+        <p>
+            Un array asociativo guarda información utilizando una
+            <strong>clave</strong> y un <strong>valor</strong>.
+        </p>
+
+        <table>
+            <tr>
+                <th>Clave</th>
+                <th>Valor</th>
+            </tr>
+            <tr>
+                <td>pagina1</td>
+                <td>tabla1.html</td>
+            </tr>
+            <tr>
+                <td>pagina2</td>
+                <td>tabla2.html</td>
+            </tr>
+            <tr>
+                <td>pagina3</td>
+                <td>tabla3.html</td>
+            </tr>
+        </table>
+
+        <p>
+            Por ejemplo:
+        </p>
+
+        <pre><code>$archivosPermitidos['pagina1']</code></pre>
+
+        <p>
+            devolvería:
+        </p>
+
+        <pre><code>tabla1.html</code></pre>
+
+        <div class="importante">
+            <strong>¿Por qué se hace así?</strong>
+            <p>
+                Porque de esta manera no permitimos que el usuario pueda
+                escribir directamente el nombre de cualquier archivo del
+                servidor.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- GET -->
+    <section>
+        <h2>4. Obtener el parámetro de la URL</h2>
+
+        <pre><code>$clave = $_GET['archivo'] ?? '';</code></pre>
+
+        <p>
+            Aquí PHP obtiene un dato que viene desde la URL.
+        </p>
+
+        <p>
+            Por ejemplo, si entramos en:
+        </p>
+
+        <pre><code>descargar.php?archivo=pagina1</code></pre>
+
+        <p>
+            entonces:
+        </p>
+
+        <pre><code>$_GET['archivo']</code></pre>
+
+        <p>
+            contiene:
+        </p>
+
+        <pre><code>pagina1</code></pre>
+
+        <h3>¿Qué significa $_GET?</h3>
+
+        <p>
+            <code>$_GET</code> es una variable especial de PHP que contiene
+            los parámetros enviados mediante la URL.
+        </p>
+
+        <div class="ejemplo">
+            <strong>Ejemplo:</strong>
+
+            <pre><code>pagina.php?nombre=Carlos</code></pre>
+
+            PHP podría obtener el valor con:
+
+            <pre><code>$_GET['nombre']</code></pre>
+
+            Y el resultado sería:
+
+            <pre><code>Carlos</code></pre>
+        </div>
+
+        <h3>¿Qué significa ?? ''?</h3>
+
+        <pre><code>$_GET['archivo'] ?? ''</code></pre>
+
+        <p>
+            El operador <code>??</code> significa:
+        </p>
+
+        <p>
+            "Si existe este valor, úsalo; si no existe, utiliza este otro".
+        </p>
+
+        <p>
+            Por lo tanto:
+        </p>
+
+        <pre><code>$_GET['archivo'] ?? ''</code></pre>
+
+        <p>
+            significa:
+        </p>
+
+        <p>
+            "Si existe <code>archivo</code>, guárdalo en
+            <code>$clave</code>. Si no existe, guarda una cadena vacía".
+        </p>
+    </section>
+
+
+    <!-- VALIDACIÓN -->
+    <section>
+        <h2>5. Comprobar si el archivo está permitido</h2>
+
+        <pre><code>if (!isset($archivosPermitidos[$clave])) {
+    http_response_code(404);
+    exit('Archivo no permitido.');
+}</code></pre>
+
+        <p>
+            Esta parte es muy importante porque comprueba que el usuario
+            solamente pueda utilizar una de las opciones permitidas.
+        </p>
+
+        <h3>¿Qué hace isset()?</h3>
+
+        <p>
+            <code>isset()</code> comprueba si una variable o posición del
+            array existe y tiene un valor.
+        </p>
+
+        <p>
+            En este caso:
+        </p>
+
+        <pre><code>isset($archivosPermitidos[$clave])</code></pre>
+
+        <p>
+            comprueba si la clave que ha enviado el usuario existe dentro del
+            array.
+        </p>
+
+        <div class="ejemplo">
+            Si el usuario escribe:
+
+            <pre><code>?archivo=pagina1</code></pre>
+
+            existe esta clave:
+
+            <pre><code>'pagina1' =&gt; 'tabla1.html'</code></pre>
+
+            Por lo tanto, está permitido.
+        </div>
+
+        <div class="ejemplo">
+            Pero si escribe:
+
+            <pre><code>?archivo=peliculas</code></pre>
+
+            esa clave no existe y el programa muestra:
+
+            <pre><code>Archivo no permitido.</code></pre>
+        </div>
+
+        <h3>¿Qué significa !?</h3>
+
+        <p>
+            El símbolo <code>!</code> significa "NO".
+        </p>
+
+        <p>
+            Por lo tanto:
+        </p>
+
+        <pre><code>!isset(...)</code></pre>
+
+        <p>
+            significa:
+        </p>
+
+        <p>
+            "Si NO existe esta clave..."
+        </p>
+    </section>
+
+
+    <!-- HTTP 404 -->
+    <section>
+        <h2>6. Código de respuesta 404</h2>
+
+        <pre><code>http_response_code(404);</code></pre>
+
+        <p>
+            Esta instrucción establece el código de respuesta HTTP en
+            <strong>404</strong>.
+        </p>
+
+        <p>
+            El código 404 normalmente significa que un recurso no ha sido
+            encontrado o no está disponible.
+        </p>
+
+        <p>
+            En este programa se utiliza para indicar que la solicitud no puede
+            continuar.
+        </p>
+    </section>
+
+
+    <!-- EXIT -->
+    <section>
+        <h2>7. La función exit()</h2>
+
+        <pre><code>exit('Archivo no permitido.');</code></pre>
+
+        <p>
+            <code>exit()</code> detiene inmediatamente la ejecución del
+            programa PHP.
+        </p>
+
+        <p>
+            Además, en este caso muestra el mensaje:
+        </p>
+
+        <pre><code>Archivo no permitido.</code></pre>
+
+        <p>
+            Es decir, si el archivo no está autorizado, PHP no continúa con
+            el resto del código.
+        </p>
+    </section>
+
+
+    <!-- SELECCIÓN -->
+    <section>
+        <h2>8. Obtener el nombre real del archivo</h2>
+
+        <pre><code>$archivo = $archivosPermitidos[$clave];</code></pre>
+
+        <p>
+            Una vez comprobado que la clave es válida, obtenemos el nombre
+            real del archivo.
+        </p>
+
+        <div class="ejemplo">
+            Si:
+
+            <pre><code>$clave = 'pagina1';</code></pre>
+
+            entonces:
+
+            <pre><code>$archivo = $archivosPermitidos[$clave];</code></pre>
+
+            será equivalente a:
+
+            <pre><code>$archivo = 'tabla1.html';</code></pre>
+        </div>
+
+        <p>
+            Por tanto, ahora la variable <code>$archivo</code> contiene el
+            archivo que PHP tiene que descargar.
+        </p>
+    </section>
+
+
+    <!-- COMPROBAR ARCHIVO -->
+    <section>
+        <h2>9. Comprobar que el archivo existe y se puede leer</h2>
+
+        <pre><code>if (!is_file($archivo) || !is_readable($archivo)) {
+    http_response_code(404);
+    exit('El archivo no existe o no se puede leer.');
+}</code></pre>
+
+        <p>
+            Antes de intentar descargar el archivo, el programa comprueba que
+            todo esté correcto.
+        </p>
+
+        <h3>is_file()</h3>
+
+        <pre><code>is_file($archivo)</code></pre>
+
+        <p>
+            Comprueba si la ruta indicada corresponde a un archivo normal.
+        </p>
+
+        <h3>is_readable()</h3>
+
+        <pre><code>is_readable($archivo)</code></pre>
+
+        <p>
+            Comprueba si PHP tiene permisos para leer ese archivo.
+        </p>
+
+        <h3>¿Qué significa ||?</h3>
+
+        <p>
+            El operador <code>||</code> significa "O".
+        </p>
+
+        <p>
+            Por lo tanto:
+        </p>
+
+        <pre><code>!is_file($archivo) || !is_readable($archivo)</code></pre>
+
+        <p>
+            significa:
+        </p>
+
+        <ul>
+            <li>Si el archivo no existe como archivo válido.</li>
+            <li>O si no se puede leer.</li>
+            <li>Entonces se produce un error.</li>
+        </ul>
+    </section>
+
+
+    <!-- HEADERS -->
+    <section>
+        <h2>10. Preparar la descarga</h2>
+
+        <pre><code>header('Content-Type: application/octet-stream');</code></pre>
+
+        <p>
+            La función <code>header()</code> permite enviar información
+            adicional al navegador antes de enviar el contenido del archivo.
+        </p>
+
+        <p>
+            En este caso:
+        </p>
+
+        <pre><code>Content-Type: application/octet-stream</code></pre>
+
+        <p>
+            indica que se está enviando un archivo binario genérico.
+        </p>
+
+        <p>
+            Esto ayuda a que el navegador trate el contenido como un archivo
+            para descargar.
+        </p>
+    </section>
+
+
+    <!-- CONTENT DISPOSITION -->
+    <section>
+        <h2>11. Indicar que queremos descargar el archivo</h2>
+
+        <pre><code>header('Content-Disposition: attachment; filename="' . basename($archivo) . '"');</code></pre>
+
+        <p>
+            Esta línea es una de las más importantes.
+        </p>
+
+        <p>
+            Le indica al navegador que el contenido debe tratarse como una
+            descarga.
+        </p>
+
+        <h3>attachment</h3>
+
+        <pre><code>Content-Disposition: attachment</code></pre>
+
+        <p>
+            <code>attachment</code> significa que el navegador debe ofrecer
+            el archivo para descargar en lugar de intentar mostrarlo
+            directamente.
+        </p>
+
+        <h3>filename</h3>
+
+        <pre><code>filename="..."</code></pre>
+
+        <p>
+            Indica el nombre que tendrá el archivo descargado.
+        </p>
+
+        <h3>basename()</h3>
+
+        <pre><code>basename($archivo)</code></pre>
+
+        <p>
+            <code>basename()</code> obtiene solamente el nombre final del
+            archivo, sin incluir las carpetas anteriores.
+        </p>
+
+        <div class="ejemplo">
+            Por ejemplo, si tuviéramos:
+
+            <pre><code>/carpeta/tablas/tabla1.html</code></pre>
+
+            <code>basename()</code> devolvería:
+
+            <pre><code>tabla1.html</code></pre>
+        </div>
+
+        <h3>¿Qué significa el .?</h3>
+
+        <pre><code>'texto1' . 'texto2'</code></pre>
+
+        <p>
+            En PHP, el punto <code>.</code> sirve para concatenar, es decir,
+            unir cadenas de texto.
+        </p>
+
+        <p>
+            Por ejemplo:
+        </p>
+
+        <pre><code>'Hola ' . 'Carlos'</code></pre>
+
+        <p>
+            produce:
+        </p>
+
+        <pre><code>Hola Carlos</code></pre>
+    </section>
+
+
+    <!-- CONTENT LENGTH -->
+    <section>
+        <h2>12. Indicar el tamaño del archivo</h2>
+
+        <pre><code>header('Content-Length: ' . filesize($archivo));</code></pre>
+
+        <p>
+            Aquí se informa al navegador del tamaño del archivo que se va a
+            enviar.
+        </p>
+
+        <h3>filesize()</h3>
+
+        <pre><code>filesize($archivo)</code></pre>
+
+        <p>
+            Esta función devuelve el tamaño del archivo en bytes.
+        </p>
+
+        <div class="ejemplo">
+            Por ejemplo, si el archivo ocupa 5000 bytes:
+
+            <pre><code>filesize($archivo)</code></pre>
+
+            devolverá:
+
+            <pre><code>5000</code></pre>
+        </div>
+
+        <p>
+            Por lo tanto, el header podría terminar siendo algo parecido a:
+        </p>
+
+        <pre><code>Content-Length: 5000</code></pre>
+    </section>
+
+
+    <!-- READFILE -->
+    <section>
+        <h2>13. Enviar el archivo</h2>
+
+        <pre><code>readfile($archivo);</code></pre>
+
+        <p>
+            Aquí ocurre finalmente la lectura y envío del contenido del
+            archivo.
+        </p>
+
+        <p>
+            <code>readfile()</code> lee un archivo y escribe su contenido
+            directamente en la salida.
+        </p>
+
+        <p>
+            Como previamente hemos enviado los headers adecuados, el navegador
+            interpreta ese contenido como una descarga.
+        </p>
+    </section>
+
+
+    <!-- EXIT FINAL -->
+    <section>
+        <h2>14. Detener el programa</h2>
+
+        <pre><code>exit;</code></pre>
+
+        <p>
+            Después de enviar el archivo, el programa termina.
+        </p>
+
+        <p>
+            Esto evita que PHP continúe ejecutando código que pudiera aparecer
+            después.
+        </p>
+    </section>
+
+
+    <!-- FLUJO -->
+    <section>
+        <h2>15. Flujo completo del programa</h2>
+
+        <div class="flujo">
+            1. El usuario solicita un archivo
+            <br><br>
+            ↓
+            <br><br>
+            2. PHP obtiene el parámetro "archivo"
+            <br><br>
+            ↓
+            <br><br>
+            3. Comprueba que la clave esté permitida
+            <br><br>
+            ↓
+            <br><br>
+            4. Obtiene el nombre real del archivo
+            <br><br>
+            ↓
+            <br><br>
+            5. Comprueba que exista y se pueda leer
+            <br><br>
+            ↓
+            <br><br>
+            6. Prepara los headers de descarga
+            <br><br>
+            ↓
+            <br><br>
+            7. Envía el archivo con readfile()
+            <br><br>
+            ↓
+            <br><br>
+            8. Termina con exit
+        </div>
+    </section>
+
+
+    <!-- EJEMPLO COMPLETO -->
+    <section>
+        <h2>16. Ejemplo completo</h2>
+
+        <p>
+            Imaginemos que tenemos estos archivos:
+        </p>
+
+        <pre><code>descargar.php
+tabla1.html
+tabla2.html
+tabla3.html</code></pre>
+
+        <p>
+            Y accedemos a:
+        </p>
+
+        <pre><code>descargar.php?archivo=pagina2</code></pre>
+
+        <p>
+            PHP recibe:
+        </p>
+
+        <pre><code>$clave = 'pagina2';</code></pre>
+
+        <p>
+            Busca esa clave en el array:
+        </p>
+
+        <pre><code>'pagina2' =&gt; 'tabla2.html'</code></pre>
+
+        <p>
+            Por lo tanto:
+        </p>
+
+        <pre><code>$archivo = 'tabla2.html';</code></pre>
+
+        <p>
+            Después comprueba que el archivo exista y sea legible.
+        </p>
+
+        <p>
+            Si todo está correcto, PHP prepara los headers y finalmente hace:
+        </p>
+
+        <pre><code>readfile('tabla2.html');</code></pre>
+
+        <p>
+            El navegador recibirá el archivo y lo ofrecerá para descargar.
+        </p>
+    </section>
+
+
+    <!-- SEGURIDAD -->
+    <section>
+        <h2>17. ¿Por qué es importante el array permitido?</h2>
+
+        <div class="seguridad">
+            <strong>Esta es una de las partes más importantes del código.</strong>
+        </div>
+
+        <p>
+            Imagina que en lugar de utilizar una lista de archivos permitidos,
+            el programa utilizara directamente el valor enviado por el usuario.
+        </p>
+
+        <p>
+            Un usuario podría intentar solicitar rutas de archivos que no
+            deberían estar disponibles.
+        </p>
+
+        <p>
+            En cambio, con:
+        </p>
+
+        <pre><code>$archivosPermitidos = [
+    'pagina1' =&gt; 'tabla1.html',
+    'pagina2' =&gt; 'tabla2.html',
+    'pagina3' =&gt; 'tabla3.html',
+];</code></pre>
+
+        <p>
+            solamente existen tres opciones válidas.
+        </p>
+
+        <table>
+            <tr>
+                <th>Parámetro</th>
+                <th>Archivo permitido</th>
+            </tr>
+            <tr>
+                <td>pagina1</td>
+                <td>tabla1.html</td>
+            </tr>
+            <tr>
+                <td>pagina2</td>
+                <td>tabla2.html</td>
+            </tr>
+            <tr>
+                <td>pagina3</td>
+                <td>tabla3.html</td>
+            </tr>
+        </table>
+
+        <p>
+            Cualquier otro valor es rechazado.
+        </p>
+    </section>
+
+
+    <!-- RESUMEN -->
+    <section>
+        <h2>18. Resumen de las funciones principales</h2>
+
+        <table>
+            <tr>
+                <th>Código</th>
+                <th>Función</th>
+            </tr>
+
+            <tr>
+                <td><code>$_GET</code></td>
+                <td>Obtiene datos enviados mediante la URL.</td>
+            </tr>
+
+            <tr>
+                <td><code>??</code></td>
+                <td>Utiliza un valor alternativo si el primero no existe.</td>
+            </tr>
+
+            <tr>
+                <td><code>isset()</code></td>
+                <td>Comprueba si existe una variable o posición.</td>
+            </tr>
+
+            <tr>
+                <td><code>http_response_code()</code></td>
+                <td>Establece el código de respuesta HTTP.</td>
+            </tr>
+
+            <tr>
+                <td><code>exit()</code></td>
+                <td>Detiene la ejecución del programa.</td>
+            </tr>
+
+            <tr>
+                <td><code>is_file()</code></td>
+                <td>Comprueba si una ruta corresponde a un archivo.</td>
+            </tr>
+
+            <tr>
+                <td><code>is_readable()</code></td>
+                <td>Comprueba si el archivo se puede leer.</td>
+            </tr>
+
+            <tr>
+                <td><code>header()</code></td>
+                <td>Envía información adicional al navegador.</td>
+            </tr>
+
+            <tr>
+                <td><code>basename()</code></td>
+                <td>Obtiene el nombre del archivo sin las carpetas.</td>
+            </tr>
+
+            <tr>
+                <td><code>filesize()</code></td>
+                <td>Obtiene el tamaño del archivo en bytes.</td>
+            </tr>
+
+            <tr>
+                <td><code>readfile()</code></td>
+                <td>Lee y envía el contenido del archivo.</td>
+            </tr>
+        </table>
+    </section>
+
+
+    <!-- RESUMEN FINAL -->
+    <section>
+        <h2>19. Explicado de forma sencilla</h2>
+
+        <p>
+            Podemos resumir todo el programa en una frase:
+        </p>
+
+        <div class="ejemplo">
+            <strong>
+                "El usuario pide una página, PHP comprueba que esté permitida,
+                comprueba que exista, prepara la descarga y finalmente envía
+                el archivo."
+            </strong>
+        </div>
+
+        <p>
+            El orden sería:
+        </p>
+
+        <ol>
+            <li>Recibir el nombre solicitado.</li>
+            <li>Comprobar que esté en la lista permitida.</li>
+            <li>Obtener el archivo correspondiente.</li>
+            <li>Comprobar que exista.</li>
+            <li>Comprobar que se pueda leer.</li>
+            <li>Preparar la respuesta de descarga.</li>
+            <li>Enviar el archivo.</li>
+            <li>Finalizar la ejecución.</li>
+        </ol>
+    </section>
+
+
+    <!-- CONCEPTOS -->
+    <section>
+        <h2>20. Conceptos de PHP que debes aprender de este código</h2>
+
+        <p>
+            Si estás estudiando PHP, este ejemplo te permite practicar varios
+            conceptos importantes:
+        </p>
+
+        <ul>
+            <li>Arrays asociativos.</li>
+            <li>Variables.</li>
+            <li>Condicionales <code>if</code>.</li>
+            <li>Operadores lógicos.</li>
+            <li><code>isset()</code>.</li>
+            <li><code>$_GET</code>.</li>
+            <li>Operador <code>??</code>.</li>
+            <li>Funciones.</li>
+            <li><code>header()</code>.</li>
+            <li>Lectura de archivos.</li>
+            <li>Control de errores.</li>
+            <li>Descargas de archivos.</li>
+            <li>Comprobaciones de seguridad.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>Apuntes de PHP — Explicación del sistema de descarga de archivos</p>
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+PORTAFOLIO PERSONAL - CESILIA MATOS
+
+Estructura:
+- index.html
+- css/estilos.css
+- js/script.js
+
+Cómo abrir:
+1. Descomprime la carpeta.
+2. Abre index.html con tu navegador o usa Live Server en Visual Studio Code.
+
+Antes de publicar:
+- Cambia el correo tu-correo@ejemplo.com por tu correo real.
+- Reemplaza los textos de proyectos y resultados de ejemplo por información real.
+- Puedes cambiar las imágenes de las etiquetas <img> por fotografías propias.
+- Las fuentes e imágenes externas necesitan conexión a Internet.
+
+Tecnologías: HTML5, CSS3 y JavaScript.

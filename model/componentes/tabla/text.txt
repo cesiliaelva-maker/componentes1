@@ -1,0 +1,20 @@
+
+<****************************TABLA 2***************************************************************>
+
+Tabla 2:
+
+Problema: Calcular el numero de trago existente en el bar.
+
+1.-Columnas:
+
+1.-Bebidas
+2.-Cantidad (Miligramo (0.75)=16 trago (1 litro)=18 trago)
+3.-Trago existente
+4.-Tragos vendidos
+5.-tragos actuales
+6.-stock (10 tragos)(peligro:-5)
+7.-prevision
+
+
+Boton de Calcular
+
